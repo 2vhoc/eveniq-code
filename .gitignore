@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out/
+coverage/
+*.tsbuildinfo
+.vitest-results/
+.vite/
+.DS_Store
+.eveniq-code/local.toml
+.worktrees/
+.env
+*.log
+apps/eveniq-desktop/src-tauri/target/
+apps/eveniq-desktop/src-tauri/binaries/eveniq-server-*

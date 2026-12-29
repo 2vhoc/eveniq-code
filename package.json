@@ -1,0 +1,30 @@
+{
+  "name": "@eveniq/monorepo",
+  "version": "1.0.4",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "build:packages": "pnpm -r --filter './packages/*' run build",
+    "build:server": "pnpm --filter @eveniq/server-bin run build",
+    "dev:desktop": "pnpm --filter eveniq-code run tauri dev",
+    "build:desktop": "pnpm run build:packages && pnpm run build:server && pnpm --filter eveniq-code run tauri build",
+    "typecheck": "pnpm run build:packages && pnpm -r --filter './packages/*' run typecheck && pnpm --filter @eveniq/server-bin run typecheck && pnpm --filter eveniq-code exec tsc --noEmit",
+    "test": "pnpm -r test",
+    "clean": "pnpm -r run clean"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "jsdom": "26.1.0",
+    "tsdown": "0.23.1",
+    "tsx": "^4.21.0",
+    "typescript": "6.0.2",
+    "vitest": "4.1.4",
+    "yaml": "^2.9.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "packageManager": "pnpm@11.17.0"
+}

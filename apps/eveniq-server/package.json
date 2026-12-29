@@ -1,0 +1,19 @@
+{
+  "name": "@eveniq/server-bin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "eveniq-server": "./dist/main.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsdown"
+  },
+  "dependencies": {
+    "@eveniq/agent-core-v2": "workspace:^",
+    "@eveniq/auth": "workspace:^",
+    "@eveniq/core": "workspace:^",
+    "@eveniq/server": "workspace:^"
+  }
+}

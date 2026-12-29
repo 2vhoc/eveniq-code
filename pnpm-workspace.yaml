@@ -1,0 +1,26 @@
+packages:
+  - packages/*
+  - apps/*
+
+catalog:
+  zod: 4.3.6
+
+allowBuilds:
+  esbuild: true
+  "@google/genai": false
+  protobufjs: false
+  tree-sitter-bash: false
+
+autoInstallPeers: false
+
+peerDependencyRules:
+  ignoreMissing:
+    - antd
+    - "@lobehub/ui"
+
+overrides:
+  "ssh2@1.17.0>cpu-features": "-"
+  "ssh2@1.17.0>nan": "-"
+  "zod": "catalog:"
+  "linkedom": "0.18.12"
+  "canvas": "-"

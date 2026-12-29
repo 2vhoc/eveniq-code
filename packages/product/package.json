@@ -1,0 +1,45 @@
+{
+  "name": "@eveniq/product",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Eveniq Code product logic shared by clients and hosts.",
+  "license": "MIT",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*.ts"
+  },
+  "exports": {
+    "./client-configs/node": {
+      "types": "./src/client-configs/node/index.ts",
+      "default": "./src/client-configs/node/index.ts"
+    },
+    "./session-rating": {
+      "types": "./src/session-rating/common/index.ts",
+      "default": "./src/session-rating/common/index.ts"
+    },
+    "./session-rating/node": {
+      "types": "./src/session-rating/node/index.ts",
+      "default": "./src/session-rating/node/index.ts"
+    },
+    "./ui-preferences": {
+      "types": "./src/ui-preferences/common/index.ts",
+      "default": "./src/ui-preferences/common/index.ts"
+    }
+  },
+  "devDependencies": {
+    "@eveniq/testkit": "workspace:^",
+    "@types/semver": "^7.7.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@eveniq/agent-core-v2": "workspace:^",
+    "@eveniq/auth": "workspace:^",
+    "semver": "^7.7.4",
+    "zod": "catalog:"
+  }
+}
